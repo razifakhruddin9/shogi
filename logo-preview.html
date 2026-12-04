@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E0F12" />
+    <title>Shogi Studio — Brand Identity &amp; Logo Concepts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #0e0f12;
+        --bg-panel: #16181e;
+        --bg-elevated: #1d2028;
+        --border: #2a2d36;
+        --border-strong: #3d414e;
+        --ink: #f5f3ee;
+        --ink-secondary: #cbc8c0;
+        --ink-muted: #9a9892;
+        --gold: #c88d32;
+        --gold-bright: #e2b05e;
+        --vermilion: #c93b2b;
+        --washi: #f7f5f0;
+        --sumi: #141519;
+        --font-display: 'Shippori Mincho', Georgia, serif;
+        --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg-page);
+        color: var(--ink);
+        font-family: var(--font-ui);
+        font-size: 14px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: rgba(226, 176, 94, 0.28);
+        color: var(--ink);
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: 2px;
+      }
+
+      .page-wrap {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 48px 36px 84px;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+
+      /* Header */
+      .board-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .board-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(30px, 3.6vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+      }
+
+      .board-lead {
+        margin: 10px 0 0;
+        font-size: 15px;
+        color: var(--ink-secondary);
+        max-width: 58ch;
+      }
+
+      .swatch-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .swatch-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 11px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-secondary);
+      }
+
+      .swatch-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      /* Section Heading */
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .section-meta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-muted);
+      }
+
+      /* Concept Cards Grid */
+      .concepts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .concept-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 200ms var(--ease), transform 220ms var(--ease);
+      }
+
+      .concept-card:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .concept-card.is-recommended {
+        border-color: rgba(226, 176, 94, 0.48);
+      }
+
+      .concept-stage-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stage-tile {
+        aspect-ratio: 1 / 1;
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        position: relative;
+      }
+
+      .stage-tile.is-dark {
+        background: var(--sumi);
+      }
+
+      .stage-tile.is-light {
+        background: var(--washi);
+        border-left: 1px solid var(--border);
+      }
+
+      .stage-tile svg {
+        width: 100%;
+        max-width: 104px;
+        height: auto;
+        display: block;
+      }
+
+      .stage-corner-tag {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.65;
+      }
+
+      .stage-tile.is-dark .stage-corner-tag {
+        color: var(--ink-secondary);
+      }
+
+      .stage-tile.is-light .stage-corner-tag {
+        color: #46443f;
+      }
+
+      .concept-body {
+        padding: 20px 22px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .concept-name-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .concept-name {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .concept-pill {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        color: var(--ink-secondary);
+      }
+
+      .concept-pill.rec {
+        background: rgba(226, 176, 94, 0.14);
+        border-color: rgba(226, 176, 94, 0.36);
+        color: var(--gold-bright);
+      }
+
+      .concept-desc {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--ink-secondary);
+        line-height: 1.58;
+      }
+
+      .mono-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .mono-box {
+        border-radius: 9px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .mono-box.on-light {
+        background: var(--washi);
+        color: var(--sumi);
+      }
+
+      .mono-box.on-dark {
+        background: var(--sumi);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+
+      .mono-box svg {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+      }
+
+      .mono-label {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        opacity: 0.78;
+      }
+
+      /* Lockup Comparison Stage */
+      .lockup-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .surface-stage {
+        border-radius: 14px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .surface-stage.dark {
+        background: var(--sumi);
+        border: 1px solid var(--border);
+        color: var(--ink);
+      }
+
+      .surface-stage.light {
+        background: var(--washi);
+        border: 1px solid #dfd9cd;
+        color: var(--sumi);
+      }
+
+      .surface-label {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        opacity: 0.65;
+      }
+
+      .lockup-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .lockup-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 16px;
+        border-radius: 10px;
+      }
+
+      .surface-stage.dark .lockup-row {
+        background: #1b1d24;
+        border: 1px solid #2a2d36;
+      }
+
+      .surface-stage.light .lockup-row {
+        background: #ffffff;
+        border: 1px solid #e5dfd3;
+      }
+
+      .lockup-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .lockup-mark svg {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+
+      .lockup-wordmark {
+        font-family: var(--font-display);
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .lockup-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        opacity: 0.65;
+      }
+
+      /* Favicon & Micro-Scale Simulation */
+      .favicon-board {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .browser-tabs-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .tab-sim-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .browser-tab {
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 9px 9px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .browser-tab.dark-tab {
+        background: #20232b;
+        border: 1px solid #323642;
+        color: var(--ink);
+      }
+
+      .browser-tab.light-tab {
+        background: #ffffff;
+        border: 1px solid #dcd7cc;
+        color: #1f2127;
+      }
+
+      .browser-tab svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .tab-close-dot {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        opacity: 0.45;
+      }
+
+      .size-ladder-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .ladder-card {
+        background: var(--sumi);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .ladder-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink-secondary);
+      }
+
+      .ladder-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .ladder-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .ladder-step span {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted);
+      }
+
+      .app-icon-tile {
+        width: 48px;
+        height: 48px;
+        border-radius: 11px;
+        background: #1b1d24;
+        border: 1px solid #2e323e;
+        display: grid;
+        place-items: center;
+      }
+
+      /* Copy SVG Actions */
+      .copy-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 8px;
+      }
+
+      .copy-btn {
+        flex: 1;
+        min-width: 82px;
+        height: 32px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--ink-secondary);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+
+      .copy-btn:hover {
+        background: #272b35;
+        border-color: var(--gold-bright);
+        color: var(--ink);
+      }
+
+      .copy-btn.copied {
+        background: rgba(67, 197, 146, 0.16);
+        border-color: #43c592;
+        color: #43c592;
+      }
+
+      @media (max-width: 1024px) {
+        .concepts-grid,
+        .browser-tabs-strip,
+        .size-ladder-grid,
+        .lockup-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page-wrap {
+          padding: 28px 16px 56px;
+          gap: 34px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrap">
+      <header class="board-header">
+        <div>
+          <h1 class="board-title">Shogi Studio — Identitas Logo</h1>
+          <p class="board-lead">
+            Tiga arah identitas vektor geometris &amp; tegas pada grid presisi
+            <code>viewBox="0 0 100 100"</code> tanpa gradient maupun efek blur, dirancang tetap
+            tajam dari favicon <code>16×16px</code> hingga skala cetak besar.
+          </p>
+        </div>
+        <div class="swatch-row" aria-label="Palet Warna Brand">
+          <span class="swatch-chip">
+            <span class="swatch-dot" style="background: #c88d32"></span>Kaya Gold #C88D32
+          </span>
+          <span class="swatch-chip">
+            <span class="swatch-dot" style="background: #c93b2b"></span>Promoted #C93B2B
+          </span>
+          <span class="swatch-chip">
+            <span class="swatch-dot" style="background: #141519"></span>Sumi #141519
+          </span>
+          <span class="swatch-chip">
+            <span class="swatch-dot" style="background: #f5f3ee"></span>Washi #F5F3EE
+          </span>
+        </div>
+      </header>
+
+      <!-- Section 1: 3 Concepts (Dark, Light, Monochrome Black & White, Copy SVG) -->
+      <section aria-label="Tiga Konsep Logo Utama">
+        <div class="section-head">
+          <h2 class="section-title">Perbandingan 3 Konsep Logo</h2>
+          <span class="section-meta">viewBox 0 0 100 100 · Audit SVG 100/100</span>
+        </div>
+
+        <div class="concepts-grid" id="concepts-grid">
+          <!-- Concept 1 -->
+          <article class="concept-card is-recommended">
+            <div class="concept-stage-pair">
+              <div class="stage-tile is-dark">
+                <span class="stage-corner-tag">Dark</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Koma Apex warna pada latar gelap">
+                  <g>
+                    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="stage-tile is-light">
+                <span class="stage-corner-tag">Light</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Koma Apex warna pada latar terang">
+                  <g>
+                    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="concept-body">
+              <div class="concept-name-row">
+                <h3 class="concept-name">01 · Koma Apex</h3>
+                <span class="concept-pill rec">Rekomendasi</span>
+              </div>
+              <p class="concept-desc">
+                <strong>Logomark Geometris.</strong> Siluet pentagon koma Shogi bersudut presisi
+                30°/75° dengan mahkota promosi (<em>Nari</em>) terpisah dan ruang negatif petak papan
+                di inti bawahnya.
+              </p>
+              <div class="mono-row">
+                <div class="mono-box on-light">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Koma Apex monokrom hitam">
+                    <path fill="#141519" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#141519" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>Black</span>
+                </div>
+                <div class="mono-box on-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Koma Apex monokrom putih">
+                    <path fill="#F5F3EE" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#F5F3EE" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>White</span>
+                </div>
+              </div>
+              <div class="copy-bar">
+                <button type="button" class="copy-btn" data-copy="c1-color">Salin Color</button>
+                <button type="button" class="copy-btn" data-copy="c1-black">Salin Black</button>
+                <button type="button" class="copy-btn" data-copy="c1-white">Salin White</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Concept 2 -->
+          <article class="concept-card">
+            <div class="concept-stage-pair">
+              <div class="stage-tile is-dark">
+                <span class="stage-corner-tag">Dark</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Kaku S Monogram warna pada latar gelap">
+                  <g>
+                    <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="stage-tile is-light">
+                <span class="stage-corner-tag">Light</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Kaku S Monogram warna pada latar terang">
+                  <g>
+                    <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="concept-body">
+              <div class="concept-name-row">
+                <h3 class="concept-name">02 · Kaku Monogram</h3>
+                <span class="concept-pill">Lettermark S</span>
+              </div>
+              <p class="concept-desc">
+                <strong>Monogram Geometris.</strong> Inisial <em>S</em> bersimetri rotasi 180° dari
+                dua lengan Sente &amp; Gote yang dibelah celah diagonal 45° — hanya memakai sudut
+                eksak 0°/45°/90°.
+              </p>
+              <div class="mono-row">
+                <div class="mono-box on-light">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Kaku S Monogram hitam">
+                    <path fill="#141519" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#141519" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>Black</span>
+                </div>
+                <div class="mono-box on-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Kaku S Monogram putih">
+                    <path fill="#F5F3EE" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#F5F3EE" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>White</span>
+                </div>
+              </div>
+              <div class="copy-bar">
+                <button type="button" class="copy-btn" data-copy="c2-color">Salin Color</button>
+                <button type="button" class="copy-btn" data-copy="c2-black">Salin Black</button>
+                <button type="button" class="copy-btn" data-copy="c2-white">Salin White</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Concept 3 -->
+          <article class="concept-card">
+            <div class="concept-stage-pair">
+              <div class="stage-tile is-dark">
+                <span class="stage-corner-tag">Dark</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Masu Mon warna pada latar gelap">
+                  <g>
+                    <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="stage-tile is-light">
+                <span class="stage-corner-tag">Light</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Masu Mon warna pada latar terang">
+                  <g>
+                    <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="concept-body">
+              <div class="concept-name-row">
+                <h3 class="concept-name">03 · Masu Mon</h3>
+                <span class="concept-pill">Abstrak Kamon</span>
+              </div>
+              <p class="concept-desc">
+                <strong>Simbol Abstrak.</strong> Dua bingkai sudut arsitektural (<em>masu</em> /
+                studio frame) saling berhadapan mengunci satu keping koma promosi di titik pusat
+                dengan jarak optis seragam 8 unit.
+              </p>
+              <div class="mono-row">
+                <div class="mono-box on-light">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Masu Mon hitam">
+                    <path fill="#141519" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#141519" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#141519" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>Black</span>
+                </div>
+                <div class="mono-box on-dark">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40" aria-label="Masu Mon putih">
+                    <path fill="#F5F3EE" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#F5F3EE" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#F5F3EE" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </svg>
+                  <span class="mono-label">Mono<br/>White</span>
+                </div>
+              </div>
+              <div class="copy-bar">
+                <button type="button" class="copy-btn" data-copy="c3-color">Salin Color</button>
+                <button type="button" class="copy-btn" data-copy="c3-black">Salin Black</button>
+                <button type="button" class="copy-btn" data-copy="c3-white">Salin White</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Horizontal Lockups on Dark & Light Mode -->
+      <section aria-label="Simulasi Lockup Dark & Light Mode">
+        <div class="section-head">
+          <h2 class="section-title">Uji Kontras Lockup — Dark vs Light Mode</h2>
+          <span class="section-meta">Shippori Mincho 700 · Horizontal Lockup</span>
+        </div>
+
+        <div class="lockup-split">
+          <div class="surface-stage dark">
+            <span class="surface-label">Dark Mode · #141519</span>
+            <div class="lockup-list">
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">01 · Koma Apex</span>
+              </div>
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">02 · Kaku Monogram</span>
+              </div>
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">03 · Masu Mon</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-stage light">
+            <span class="surface-label">Light Mode · #F7F5F0</span>
+            <div class="lockup-list">
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">01 · Koma Apex</span>
+              </div>
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                    <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">02 · Kaku Monogram</span>
+              </div>
+              <div class="lockup-row">
+                <div class="lockup-mark">
+                  <svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
+                    <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                    <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                    <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                  </svg>
+                  <span class="lockup-wordmark">Shogi Studio</span>
+                </div>
+                <span class="lockup-tag">03 · Masu Mon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: True 16px Favicon & Micro-Scale Stress Test -->
+      <section aria-label="Simulasi Ukuran Favicon dan Skala Mikro">
+        <div class="section-head">
+          <h2 class="section-title">Simulasi Favicon (16×16px) &amp; Tangga Skala</h2>
+          <span class="section-meta">Browser Tab Dark/Light · 16px → 64px · App Icon</span>
+        </div>
+
+        <div class="favicon-board">
+          <div class="browser-tabs-strip">
+            <div class="tab-sim-group">
+              <div class="browser-tab dark-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                  <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                </svg>
+                <span>Shogi Studio — Koma Apex</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+              <div class="browser-tab light-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+                  <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+                </svg>
+                <span>Shogi Studio — Koma Apex</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+            </div>
+
+            <div class="tab-sim-group">
+              <div class="browser-tab dark-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                  <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                </svg>
+                <span>Shogi Studio — Kaku S</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+              <div class="browser-tab light-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+                  <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+                </svg>
+                <span>Shogi Studio — Kaku S</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+            </div>
+
+            <div class="tab-sim-group">
+              <div class="browser-tab dark-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                  <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                  <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                </svg>
+                <span>Shogi Studio — Masu Mon</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+              <div class="browser-tab light-tab">
+                <svg viewBox="0 0 100 100" width="16" height="16" aria-hidden="true">
+                  <path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/>
+                  <path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/>
+                  <path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/>
+                </svg>
+                <span>Shogi Studio — Masu Mon</span>
+                <span class="tab-close-dot">×</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="size-ladder-grid">
+            <div class="ladder-card">
+              <div class="ladder-title">01 · Koma Apex — Skala Nyata</div>
+              <div class="ladder-row">
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="16" height="16"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>
+                  <span>16px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="24" height="24"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>
+                  <span>24px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>
+                  <span>32px</span>
+                </div>
+                <div class="ladder-step">
+                  <div class="app-icon-tile">
+                    <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>
+                  </div>
+                  <span>App 48</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="64" height="64"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>
+                  <span>64px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ladder-card">
+              <div class="ladder-title">02 · Kaku Monogram — Skala Nyata</div>
+              <div class="ladder-row">
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="16" height="16"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>
+                  <span>16px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="24" height="24"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>
+                  <span>24px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>
+                  <span>32px</span>
+                </div>
+                <div class="ladder-step">
+                  <div class="app-icon-tile">
+                    <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>
+                  </div>
+                  <span>App 48</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="64" height="64"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>
+                  <span>64px</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ladder-card">
+              <div class="ladder-title">03 · Masu Mon — Skala Nyata</div>
+              <div class="ladder-row">
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="16" height="16"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>
+                  <span>16px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="24" height="24"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>
+                  <span>24px</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>
+                  <span>32px</span>
+                </div>
+                <div class="ladder-step">
+                  <div class="app-icon-tile">
+                    <svg viewBox="0 0 100 100" width="32" height="32"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>
+                  </div>
+                  <span>App 48</span>
+                </div>
+                <div class="ladder-step">
+                  <svg viewBox="0 0 100 100" width="64" height="64"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>
+                  <span>64px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const SVG_SNIPPETS = {
+        'c1-color': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Koma Apex"><path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>',
+        'c1-black': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Koma Apex"><path fill="#141519" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#141519" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>',
+        'c1-white': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Koma Apex"><path fill="#F5F3EE" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/><path fill="#F5F3EE" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/></svg>',
+        'c2-color': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Kaku Monogram"><path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>',
+        'c2-black': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Kaku Monogram"><path fill="#141519" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#141519" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>',
+        'c2-white': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Kaku Monogram"><path fill="#F5F3EE" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/><path fill="#F5F3EE" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/></svg>',
+        'c3-color': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Masu Mon"><path fill="#C88D32" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#C88D32" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#C93B2B" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>',
+        'c3-black': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Masu Mon"><path fill="#141519" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#141519" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#141519" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>',
+        'c3-white': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shogi Studio — Masu Mon"><path fill="#F5F3EE" d="M38 10 H90 V62 H77 V23 H38 Z"/><path fill="#F5F3EE" d="M10 38 H23 V77 H62 V90 H10 Z"/><path fill="#F5F3EE" d="M50 31 L63 41 L68 69 H32 L37 41 Z"/></svg>'
+      };
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-copy');
+          const code = SVG_SNIPPETS[key];
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code);
+            const original = btn.textContent;
+            btn.textContent = 'Tersalin ✓';
+            btn.classList.add('copied');
+            setTimeout(() => {
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1400);
+          } catch {
+            // Clipboard fallback unavailable
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

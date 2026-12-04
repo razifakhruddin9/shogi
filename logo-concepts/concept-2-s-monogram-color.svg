@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="s-monogram-color-title">
+  <title id="s-monogram-color-title">Shogi Studio — Kaku S Monogram (Color)</title>
+  <g id="symbol">
+    <path fill="#C88D32" d="M84 10 H32 L16 26 V46 L28 58 H36 L52 42 H32 V26 H84 Z"/>
+    <path fill="#C93B2B" d="M16 90 H68 L84 74 V54 L72 42 H64 L48 58 H68 V74 H16 Z"/>
+  </g>
+</svg>
