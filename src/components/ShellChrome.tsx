@@ -111,12 +111,12 @@ export const ShellChrome: React.FC<ShellChromeProps> = ({
       <header className="shell-titlebar" ref={menuRef}>
         <div className="shell-titlebar-left">
           <img
-            src="/shogi-logo.png?v=3"
-            alt="Shogi Studio Logo"
+            src="/shogi-logo.svg"
+            alt="Shogi Logo"
             className="shell-logo-img"
-            title="Shogi Studio"
+            title="Shogi"
           />
-          <span className="shell-app-name">Shogi Studio</span>
+          <span className="shell-app-name">Shogi</span>
 
           <nav className="shell-menubar">
             <div className="menu-group">

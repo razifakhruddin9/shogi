@@ -16,7 +16,7 @@ export const INITIAL_RECENT_GAMES: RecentGameRecord[] = [
   {
     id: 'sample-1',
     title: 'Yagura Classical Duel • Rapid 10+0',
-    senteName: 'Sente_Studio',
+    senteName: 'Sente_Player',
     senteElo: 1580,
     goteName: 'KenshinBot',
     goteElo: 1600,
@@ -47,7 +47,7 @@ export const INITIAL_RECENT_GAMES: RecentGameRecord[] = [
     title: 'Fourth-File Rook vs Static Rook',
     senteName: 'Akira_9Dan',
     senteElo: 1840,
-    goteName: 'Sente_Studio',
+    goteName: 'Sente_Player',
     goteElo: 1580,
     result: '0-1',
     timeControl: '5+3',
@@ -70,7 +70,7 @@ export const INITIAL_RECENT_GAMES: RecentGameRecord[] = [
   {
     id: 'sample-3',
     title: 'Bishop Exchange Tactical Clash',
-    senteName: 'Sente_Studio',
+    senteName: 'Sente_Player',
     senteElo: 1575,
     goteName: 'MinoEngine',
     goteElo: 1450,

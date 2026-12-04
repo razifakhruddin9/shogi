@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-labelledby="shogi-mark-color-title">
+  <title id="shogi-mark-color-title">Shogi Mark (Color)</title>
+  <g id="symbol">
+    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+  </g>
+</svg>

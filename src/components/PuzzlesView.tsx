@@ -597,7 +597,7 @@ export const PuzzlesView: React.FC<PuzzlesViewProps> = ({
                     <li>
                       <strong>3 Kondisi Boleh Promosi:</strong> (1) Masuk ke zona promosi,
                       (2) Bergerak di dalam zona promosi, atau (3) Keluar dari zona promosi.
-                      Saat memindahkan bidak di kondisi ini, Shogi Studio akan memunculkan
+                      Saat memindahkan bidak di kondisi ini, papan Shogi akan memunculkan
                       pilihan <strong>Promote / Keep</strong>.
                     </li>
                     <li>
@@ -658,7 +658,7 @@ export const PuzzlesView: React.FC<PuzzlesViewProps> = ({
                       garpuan (<em>fork</em>) ke dua bidak sekaligus.
                     </li>
                     <li>
-                      Di papan Shogi Studio, cukup klik bidak di bar{' '}
+                      Di papan Shogi, cukup klik bidak di bar{' '}
                       <strong>Bidak di Tangan (Komadai)</strong> lalu klik petak hijau/titik
                       legal pada papan.
                     </li>

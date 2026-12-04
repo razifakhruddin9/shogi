@@ -457,15 +457,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       <div className="modal-header">
         <div className="auth-brand-row">
           <img
-            src="/shogi-logo.png?v=3"
-            alt="Shogi Studio"
+            src="/shogi-logo.svg"
+            alt="Shogi"
             className={isEntryGate ? 'home-logo-img' : 'shell-logo-img'}
           />
           <div>
-            <h3>{isEntryGate ? 'Shogi Studio' : t('auth.modalTitle')}</h3>
+            <h3>{isEntryGate ? 'Shogi' : t('auth.modalTitle')}</h3>
             {isEntryGate && (
               <div className="auth-entry-subtitle">
-                Slate Board Game Studio • 9×9 Japanese Chess
+                9×9 Japanese Chess • Rust/WASM Engine
               </div>
             )}
           </div>
@@ -751,11 +751,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <header className="shell-titlebar">
           <div className="shell-titlebar-left">
             <img
-              src="/shogi-logo.png?v=3"
-              alt="Shogi Studio Logo"
+              src="/shogi-logo.svg"
+              alt="Shogi Logo"
               className="shell-logo-img"
             />
-            <span className="shell-app-name">Shogi Studio</span>
+            <span className="shell-app-name">Shogi</span>
           </div>
           <div className="shell-titlebar-right">
             <span className="studio-tag">{t('auth.loginPill')}</span>
@@ -763,14 +763,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </header>
         <main className="auth-fullpage-canvas">
           <div className="auth-split-stage">
-            <section className="auth-showcase-col" aria-label="Shogi Studio Preview">
+            <section className="auth-showcase-col" aria-label="Shogi Preview">
               <div className="auth-showcase-head">
                 <img
-                  src="/shogi-logo.png?v=3"
-                  alt="Shogi Studio Emblem"
+                  src="/shogi-logo.svg"
+                  alt="Shogi Emblem"
                   className="home-logo-img"
                 />
-                <h1 className="auth-showcase-title">Shogi Studio</h1>
+                <h1 className="auth-showcase-title">Shogi</h1>
                 <p className="auth-showcase-desc">{t('home.subtitle')}</p>
               </div>
               <HeroBoardPreview compact />

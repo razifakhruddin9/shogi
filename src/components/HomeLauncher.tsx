@@ -70,15 +70,15 @@ export const HomeLauncher: React.FC<HomeLauncherProps> = ({
     <div className="home-launcher-scroll">
       <div className="home-launcher-container">
         {/* Asymmetric Split Hero with Live 9x9 Shogi Focal Point */}
-        <section className="home-hero-band" aria-label="Shogi Studio Overview">
+        <section className="home-hero-band" aria-label="Shogi Overview">
           <div className="home-hero-copy">
             <div className="home-hero-heading-row">
               <img
-                src="/shogi-logo.png?v=3"
-                alt="Shogi Studio Emblem"
+                src="/shogi-logo.svg"
+                alt="Shogi Emblem"
                 className="home-logo-img"
               />
-              <h1 className="home-title">Shogi Studio</h1>
+              <h1 className="home-title">Shogi</h1>
             </div>
             <p className="home-subtitle">{t('home.subtitle')}</p>
 

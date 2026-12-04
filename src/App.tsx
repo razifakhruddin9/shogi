@@ -33,7 +33,7 @@ const RECENT_STORAGE_KEY = 'shogi_studio_recent_v1';
 const DATABASE_STORAGE_KEY = 'shogi_studio_database_v1';
 
 const DEFAULT_PROFILE: PlayerProfile = {
-  username: 'Sente_Studio',
+  username: 'Sente_Player',
   elo: 1580,
   targetElo: 1800,
   preferredSide: 'b',

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 100" width="350" height="100" role="img" aria-labelledby="shogi-lockup-dark-title">
+  <title id="shogi-lockup-dark-title">Shogi — Horizontal Lockup (For Dark Backgrounds)</title>
+  <g id="symbol">
+    <path fill="#C93B2B" d="M50 9 L72 21.7 L76.6 38.7 L50 23.3 L23.4 38.7 L28 21.7 Z"/>
+    <path fill="#C88D32" fill-rule="evenodd" d="M50 32.8 L79.5 49.9 L90.5 91 L9.5 91 L20.5 49.9 Z M41 58 H59 V76 H41 Z"/>
+  </g>
+  <g id="wordmark" fill="#F5F3EE">
+    <path d="M154 26 H126 L118 34 V46 L126 54 H144 V64 H118 V74 H146 L154 66 V54 L146 46 H128 V36 H154 Z"/>
+    <path d="M168 26 H178 V46 H194 V26 H204 V74 H194 V55 H178 V74 H168 Z"/>
+    <path fill-rule="evenodd" d="M226 26 H248 L256 34 V66 L248 74 H226 L218 66 V34 Z M228 35 H246 V65 H228 Z"/>
+    <path d="M278 26 H308 V35 H280 V65 H298 V55 H288 V46 H308 V66 L300 74 H278 L270 66 V34 Z"/>
+    <path d="M322 26 H332 V74 H322 Z"/>
+  </g>
+</svg>
