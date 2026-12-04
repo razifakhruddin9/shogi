@@ -350,13 +350,14 @@ export const ShellChrome: React.FC<ShellChromeProps> = ({
             className="tab-add-btn"
             onClick={onNewTab}
             title="New Tab"
+            aria-label={t('menu.newTab')}
           >
-            <Plus size={14} />
+            <Plus size={14} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Main Workspace: 52px Left Icon Rail + Active Canvas */}
+      {/* Main Workspace: Left Icon Rail + Active Canvas */}
       <div className="shell-body">
         <aside className="shell-icon-rail" aria-label="Workspace Navigation">
           <div className="rail-top">
@@ -365,56 +366,63 @@ export const ShellChrome: React.FC<ShellChromeProps> = ({
               className={`rail-btn ${!databaseOpen && activeTab?.kind === 'home' ? 'active' : ''}`}
               onClick={() => onOpenQuickAction('home')}
               title={t('rail.home')}
+              aria-label={t('rail.home')}
             >
-              <Home size={20} strokeWidth={1.75} />
+              <Home size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
             <button
               type="button"
               className={`rail-btn ${!databaseOpen && activeTab?.kind === 'play' ? 'active' : ''}`}
               onClick={() => onOpenQuickAction('play')}
               title={t('rail.play')}
+              aria-label={t('rail.play')}
             >
-              <ShogiKomaIcon size={20} strokeWidth={1.75} />
+              <ShogiKomaIcon size={19} strokeWidth={1.7} />
             </button>
             <button
               type="button"
               className={`rail-btn ${!databaseOpen && activeTab?.kind === 'analysis' ? 'active' : ''}`}
               onClick={() => onOpenQuickAction('analysis')}
               title={t('rail.analysis')}
+              aria-label={t('rail.analysis')}
             >
-              <Cpu size={20} strokeWidth={1.75} />
+              <Cpu size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
             <button
               type="button"
               className={`rail-btn ${!databaseOpen && activeTab?.kind === 'repertoire' ? 'active' : ''}`}
               onClick={() => onOpenQuickAction('repertoire')}
               title={t('rail.repertoire')}
+              aria-label={t('rail.repertoire')}
             >
-              <BookOpen size={20} strokeWidth={1.75} />
+              <BookOpen size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
             <button
               type="button"
               className={`rail-btn ${!databaseOpen && activeTab?.kind === 'puzzles' ? 'active' : ''}`}
               onClick={() => onOpenQuickAction('puzzles')}
               title={t('rail.puzzles')}
+              aria-label={t('rail.puzzles')}
             >
-              <Puzzle size={20} strokeWidth={1.75} />
+              <Puzzle size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
             <button
               type="button"
               className={`rail-btn ${databaseOpen ? 'active' : ''}`}
               onClick={onToggleDatabase}
               title={t('rail.database')}
+              aria-label={t('rail.database')}
             >
-              <Database size={20} strokeWidth={1.75} />
+              <Database size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
             <button
               type="button"
               className="rail-btn"
               onClick={onOpenAuth}
               title={t('rail.account')}
+              aria-label={t('rail.account')}
             >
-              <User size={20} strokeWidth={1.75} />
+              <User size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
           </div>
 
@@ -424,8 +432,9 @@ export const ShellChrome: React.FC<ShellChromeProps> = ({
               className="rail-btn"
               onClick={onOpenSettings}
               title={t('rail.settings')}
+              aria-label={t('rail.settings')}
             >
-              <Settings size={20} strokeWidth={1.75} />
+              <Settings size={19} strokeWidth={1.7} aria-hidden="true" />
             </button>
           </div>
         </aside>

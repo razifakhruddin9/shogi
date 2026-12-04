@@ -91,13 +91,32 @@ export const PlaySetupModal: React.FC<PlaySetupModalProps> = ({
   const bot = BOTS[Math.min(selectedBotIdx, BOTS.length - 1)];
   const tc = TIME_CONTROLS[timeIdx];
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="studio-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('play.title')}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="modal-header">
           <h3>{t('play.title')}</h3>
-          <button type="button" className="icon-close-btn" onClick={onClose}>
-            <X size={16} />
+          <button
+            type="button"
+            className="icon-close-btn"
+            onClick={onClose}
+            aria-label={t('auth.close')}
+          >
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 

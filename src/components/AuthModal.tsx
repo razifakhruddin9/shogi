@@ -19,6 +19,7 @@ import {
   triggerGoogleAccountChooser,
 } from '../engine/googleAuth';
 import { useI18n } from '../i18n';
+import { HeroBoardPreview } from './HeroBoardPreview';
 import { PlayerProfile } from './ShellChrome';
 
 interface StoredAccount {
@@ -310,6 +311,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     onClose();
   };
 
+  // Close modal cleanly with Escape key
+  useEffect(() => {
+    if (isEntryGate) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isEntryGate, onClose]);
+
   // Logged-in Profile Calibration View
   if (profile.loggedIn && !isEntryGate) {
     return (
@@ -317,8 +328,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div className="studio-modal" onClick={(e) => e.stopPropagation()}>
           <div className="modal-header">
             <h3>{t('auth.profileTitle')}</h3>
-            <button type="button" className="icon-close-btn" onClick={onClose}>
-              <X size={16} />
+            <button
+              type="button"
+              className="icon-close-btn"
+              onClick={onClose}
+              aria-label={t('auth.close')}
+            >
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
           <form onSubmit={handleSaveProfileSettings}>
@@ -455,8 +471,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         </div>
         {!isEntryGate && (
-          <button type="button" className="icon-close-btn" onClick={onClose}>
-            <X size={16} />
+          <button
+            type="button"
+            className="icon-close-btn"
+            onClick={onClose}
+            aria-label={t('auth.close')}
+          >
+            <X size={16} aria-hidden="true" />
           </button>
         )}
       </div>
@@ -740,7 +761,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <span className="studio-tag">{t('auth.loginPill')}</span>
           </div>
         </header>
-        <main className="auth-fullpage-canvas">{cardContent}</main>
+        <main className="auth-fullpage-canvas">
+          <div className="auth-split-stage">
+            <section className="auth-showcase-col" aria-label="Shogi Studio Preview">
+              <div className="auth-showcase-head">
+                <img
+                  src="/shogi-logo.png?v=3"
+                  alt="Shogi Studio Emblem"
+                  className="home-logo-img"
+                />
+                <h1 className="auth-showcase-title">Shogi Studio</h1>
+                <p className="auth-showcase-desc">{t('home.subtitle')}</p>
+              </div>
+              <HeroBoardPreview compact />
+              <div className="home-spec-strip">
+                <span className="spec-item">
+                  <span className="status-dot online" aria-hidden="true" />
+                  <span>Rust / WASM Engine</span>
+                </span>
+                <span className="spec-divider" aria-hidden="true" />
+                <span className="spec-item mono">MultiPV 3</span>
+                <span className="spec-divider" aria-hidden="true" />
+                <span className="spec-item mono">KIF · CSA · SFEN</span>
+              </div>
+            </section>
+            <div className="auth-card-col">{cardContent}</div>
+          </div>
+        </main>
       </div>
     );
   }

@@ -223,13 +223,13 @@ export const GameReviewPanel: React.FC<GameReviewPanelProps> = ({
               strokeDasharray="3 3"
             />
             {areaPath && (
-              <path d={areaPath} fill="rgba(77, 163, 247, 0.22)" />
+              <path d={areaPath} fill="rgba(226, 176, 94, 0.22)" />
             )}
             {linePath && (
               <path
                 d={linePath}
                 fill="none"
-                stroke="#F3F4F6"
+                stroke="#F5F3EE"
                 strokeWidth="1.8"
                 strokeLinejoin="round"
               />
@@ -242,7 +242,7 @@ export const GameReviewPanel: React.FC<GameReviewPanelProps> = ({
                 y1="0"
                 x2={activePt.x}
                 y2={H}
-                stroke="#4DA3F7"
+                stroke="#E2B05E"
                 strokeWidth="1.4"
               />
             )}
